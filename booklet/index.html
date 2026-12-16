@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#072e3b">
+  <title>歩く魚 キホウボウの謎と地域を救うSDGs｜鳳凰高校サイエンスクラブ</title>
+  <link rel="stylesheet" href="reader.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="../#booklet" class="back"><span class="arrow left" aria-hidden="true"></span>図鑑に戻る</a>
+    <h1>歩く魚 キホウボウの謎と地域を救うSDGs</h1>
+    <a class="pdf" href="kihoubou.pdf">PDFを開く<span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="viewer" aria-label="鳳凰高校サイエンスクラブのデジタル冊子">
+    <div id="pages">
+      <img src="page-1.jpg" alt="表紙　歩く魚 キホウボウの謎と地域を救うSDGs" draggable="false">
+    </div>
+    <p id="error" hidden>ページを読み込めませんでした。<a href="kihoubou.pdf">PDFで読む</a></p>
+  </main>
+  <footer>
+    <nav aria-label="ページをめくる">
+      <button id="prev" disabled><span class="arrow left" aria-hidden="true"></span>前へ</button>
+      <label class="jump">
+        <span id="counter" aria-live="polite" aria-atomic="true">1 / 8</span>
+        <span class="arrow down" aria-hidden="true"></span>
+        <select id="chapters" aria-label="目次からページを選ぶ">
+          <option value="1">1　表紙</option>
+          <option value="2">2　南さつま市と深海魚の漁</option>
+          <option value="3">3　食品ロスとキホウボウの料理</option>
+          <option value="4">4　豊かな海と地域の魅力</option>
+          <option value="5">5　深海の環境と水圧</option>
+          <option value="6">6　キホウボウの生態と解剖</option>
+          <option value="7">7　まとめ・感想・参考文献</option>
+          <option value="8">8　裏表紙・活動紹介</option>
+        </select>
+      </label>
+      <button id="next">次へ<span class="arrow" aria-hidden="true"></span></button>
+    </nav>
+    <button id="zoom" aria-pressed="false"><span class="lens" aria-hidden="true"></span><span id="size">拡大</span></button>
+  </footer>
+</body>
+</html>

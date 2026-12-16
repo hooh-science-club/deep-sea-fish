@@ -59,8 +59,13 @@ h1 { margin:.24em 0 .3em; font-size:clamp(2.1rem,4.8vw,3.85rem); letter-spacing:
 .game p { margin-top:.75rem; line-height:1.8; }
 .game a { display:inline-block; margin-top:1rem; padding:.65rem 1.35rem; background:#1b574c; color:#fff; border-radius:2rem; font-weight:650; text-decoration:none; }
 .game a:hover { background:#123e36; }
+#cluster { background:#deeceb; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+#cluster h2 { word-break:keep-all; overflow-wrap:anywhere; }
+#cluster figcaption { margin-top:.65rem; display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem 1rem; justify-content:space-between; color:var(--muted); font-size:.9rem; line-height:1.65; }
+#cluster figcaption a { padding:0; margin:0; color:var(--accent); text-decoration:underline; background:none; }
+#cluster .entry-note { color:var(--muted); margin-top:.55rem; font-size:.9rem; line-height:1.6; }
 @media(max-width:800px) {
-  .game { grid-template-columns:1fr; }
+  .game,#cluster { grid-template-columns:1fr; }
 }
 .pr-film { margin-top:clamp(38px,6vw,70px); display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr); align-items:center; gap:clamp(20px,3.5vw,48px); }
 .pr-film p { margin:.7rem 0; max-width:27em; line-height:1.85; }
@@ -158,6 +163,7 @@ h1 { margin:.24em 0 .3em; font-size:clamp(2.1rem,4.8vw,3.85rem); letter-spacing:
       <a href="#trawl-deck">船上の選別を体験する</a>
       <a href="#game">仕分けゲームで遊ぶ</a>
       <a href="#pr-video">PR動画を見る</a>
+      <a href="#cluster">clusterの野間池漁港</a>
       <a href="#nomaike">野間池の漁を知る</a>
     </nav>
   </div>
@@ -272,6 +278,23 @@ h1 { margin:.24em 0 .3em; font-size:clamp(2.1rem,4.8vw,3.85rem); letter-spacing:
     <track kind="captions" srclang="ja" label="日本語" src="media/minamisatsuma/akari-ja.vtt">
     <a href="media/minamisatsuma/akari-genki.mp4">PR動画を開く（MP4）</a>
   </video>
+</section>
+<section id="cluster" class="game" aria-labelledby="cluster-title">
+  <figure>
+    <img src="nomaike-cluster.webp" width="1440" height="960" loading="lazy" decoding="async" alt="港を背に、大きなタカエビが2匹でハートを描くモニュメントと、手を振るアバター">
+    <figcaption>
+      ワールド限定の「タカエビ広場」
+      <a href="https://hooh-science-club.github.io/minamisatsuma-worlds/#port" target="_blank" rel="noopener">漁港の写真を4枚見る ↗</a>
+    </figcaption>
+  </figure>
+  <div>
+    <h2 id="cluster-title">clusterでめぐる<wbr>野間池漁港</h2>
+    <p>南さつま市の野間池漁港を舞台に、アバターで歩き回れるワールドをメタバースの「cluster（クラスター）」で作りました。</p>
+    <p>岸壁で地引き網を引き上げたら、図鑑で見た4種の生きものを仕分けよう。タカエビ広場で記念写真を撮ったら、漁船に乗って夕日クルーズへ。</p>
+    <!-- ワールド公開時に公式トップへの仮リンクと入室案内を差し替える。 -->
+    <a href="https://cluster.mu/" target="_blank" rel="noopener" aria-describedby="cluster-entry-note">cluster公式サイトへ ↗</a>
+    <p id="cluster-entry-note" class="entry-note">野間池漁港への入室リンクは準備中です。</p>
+  </div>
 </section>
 <section id="nomaike" class="field" aria-labelledby="nomaike-title">
   <h2 id="nomaike-title">野間池漁港とタカエビ漁</h2>

@@ -17,8 +17,8 @@
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./media/tide.jpg" media="(min-width:611px), (orientation:landscape)" fetchpriority="high">
   <link rel="preload" as="image" href="./media/portrait.jpg" media="(max-width:610px) and (orientation:portrait)" fetchpriority="high">
-  <link rel="stylesheet" href="./ocean.css?v=021">
-  <script src="./expedition.js?v=021" defer></script>
+  <link rel="stylesheet" href="./ocean.css?v=023">
+  <script src="./expedition.js?v=023" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#about">本文へ移動</a>
@@ -50,10 +50,16 @@
       <h1 id="heading"><span>南さつま</span><strong>海の調査隊</strong></h1>
       <p class="sub-en" lang="en">MINAMISATSUMA <b></b> OCEAN EXPEDITION</p>
       <p class="tagline">教室が、海に沈む。</p>
-      <a href="./media/dive.mp4" class="screening" data-play>
-        <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
-        <span>体験映像を見る<small lang="en">PLAY MOVIE　 /　 0:28</small></span>
-      </a>
+      <div class="premieres">
+        <a href="./media/dive.mp4" class="screening" data-play aria-label="教室から海へ　体験映像を見る　28秒">
+          <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span>体験映像<span class="verb">を見る</span><small lang="en">DIVE IN / 0:28</small></span>
+        </a>
+        <a href="./media/blue-wake.mp4" class="debut" data-play="whale" aria-label="クジラの登場を見る　深き青の来訪者　26秒">
+          <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span>クジラの登場<small lang="en">WHALE / 0:26</small></span>
+        </a>
+      </div>
     </div>
     <div class="cover-base">
       <a class="scroll" href="#about"><span class="down"></span> <span lang="en">SCROLL TO DIVE</span></a>
@@ -168,20 +174,26 @@
     <p class="disclaimer">南さつまの海をもとにした創作の航路です。水深はゲーム内の設定で、地形や生き物との出会いには演出を含みます。</p>
   </section>
   <section id="whale" class="memory" aria-labelledby="last">
-    <img loading="lazy" src="./media/whale.jpg" width="1280" height="720" alt="沈船の上をゆっくりとマッコウクジラが横切るゲーム画面">
+    <img loading="lazy" src="./media/whale.jpg?v=022" width="1280" height="720" alt="光の差す沈船の上を、マッコウクジラがゆっくり横切るゲーム画面">
+    <a class="encounter" href="./media/blue-wake.mp4" data-play="whale" aria-label="クジラの登場を見る　深き青の来訪者　音声付き26秒">
+      <span class="invitation">
+        <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        <span>深き青の来訪者<small>クジラの登場を見る<span>／</span>26秒</small></span>
+      </span>
+    </a>
     <div class="reveal">
       <p class="kicker" lang="en">04<span></span>THE LAST CALL</p>
       <h2 id="last">この海に、<br>クジラの記憶がある。</h2>
-      <p>南さつま市大浦町の「くじらの眠る丘」には、<br class="wide">2002年に小湊干拓海岸に座礁した<br class="wide">マッコウクジラの骨格が残されています。</p>
-      <p>五つの海を巡った先で、その大きな姿が現れる。<br class="wide">仲間と耳をすませて、声のゆくえを追おう。</p>
+      <p>カチッ、カチッ。頭上を大きな影が横切る。<br class="wide">光の中にマッコウクジラが姿を見せると、<br class="wide">仲間と集めた海の音が、ひとつの曲になる。</p>
       <div class="call">
-        <audio preload="none" src="./media/call.wav" id="clicks" aria-label="ゲームで再現したマッコウクジラのクリック音"></audio>
-        <a class="listen" href="./media/call.wav" aria-label="クリック音を聴く　7秒">
+        <audio preload="none" src="./media/call.wav?v=023" id="clicks" aria-label="ゲームで再現したマッコウクジラのクリック音"></audio>
+        <a class="listen" href="./media/call.wav?v=023" aria-label="クリック音を聴く　7秒">
           <span class="listen-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
-          <span><b>クリック音を聴く</b><small>ゲーム内の演出音　／　７秒</small></span>
+          <span><b>クリック音を聴く</b><small>ゲーム用の合成音　／　７秒</small></span>
           <span id="waveform" aria-hidden="true"></span>
         </a>
       </div>
+      <p>南さつま市大浦町の「くじらの眠る丘」には、<br class="wide">2002年に小湊干拓海岸に座礁した<br class="wide">マッコウクジラの骨格が残されています。</p>
       <a class="text-link" href="https://kanko-minamisatsuma.jp/spot/7566/" target="_blank" rel="noopener noreferrer">くじらの眠る丘を知る<span class="sr-only">　南さつま市観光協会のサイトを新しいタブで開く</span><svg class="external" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
@@ -206,7 +218,8 @@
         <details><summary>仲間の動きは見えますか？</summary><p>顔を向けたり、手を振ったりすると、仲間からもダイバーの動きが見えます。頭と両手の位置はヘッドセットとコントローラーで読み取り、肘や指、フィンの動きはゲーム内で表現しています。足を動かす必要はありません。</p></details>
         <details><summary>仲間とどんなことをしますか？</summary><p>手がかりをもとに、一人ずつ二匹の生き物を探します。先に見つけた人は、仲間が探している一匹をライトで教えられます。全員が見つけたら、泳ぎ寄ってくる一匹の頭と尾を分担して照らしましょう。</p></details>
         <details><summary>金の写真を撮るコツは？</summary><p>撮影係は右トリガーを一度離します。仲間が生き物の中央を照らしたら、枠が金色になった瞬間に中央を狙って引き、そのまま少し待ちます。ふつうの写真でも先に進めます。撮り直しは、各地点でチームにつき一度だけ。写真を見ている間にXを押します。</p></details>
-        <details><summary>海の音とクジラの追跡はどう違いますか？</summary><p>左トリガーを引いて波紋を探します。同じ音を二人が見つけると、時間がずれても図鑑に残ります。五つの音でクジラとの合奏を楽しめます。最後の追跡だけは、二人以上で同時に左トリガーを引き、クジラの頭に顔を向けて追ってください。</p></details>
+        <details><summary>「カチッ、カチッ」は何の音ですか？</summary><p>マッコウクジラが出す「クリック音」です。獲物を探すときは、短い音を出して、はね返る音を聞きます。ゲームの音は、この響きに近づけた合成音です。<a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals" target="_blank" rel="noopener noreferrer">米国海洋大気庁（NOAA）の音の図鑑<span class="sr-only">を新しいタブで開く</span></a>の「Sperm Whale」で実際の録音と聴き比べられます。</p></details>
+        <details><summary>海の音とクジラの追跡はどう違いますか？</summary><p>左トリガーを引いて波紋を探します。同じ音を二人が見つけると、時間がずれても図鑑に残ります。最後に、今回の探検で見つけた音が浅い海から順に音楽に重なります。同じ海の五つの音がそろうと、港の音図鑑から何度でも合奏を聴けます。最後の追跡だけは、二人以上で同時に左トリガーを引き、クジラの頭に顔を向けて追ってください。</p></details>
         <details><summary>教室のスキャンは必要ですか？</summary><p>スキャンなしで始められます。Questに保存した部屋を任意で利用すると、認識された壁や机にも水の光が映ります。映像の教室はMac上で再現したもので、実機では周りの様子が見えます。</p></details>
         <details><summary>スマートフォンでも遊べますか？</summary><p>このサイトでは水位の変化やダイバーの回転、ゲーム映像をスマートフォンでも楽しめます。ゲームを実際に遊ぶには、専用アプリを入れたMeta Quest 3が必要です。</p></details>
       </div>
@@ -218,14 +231,31 @@
     <div><p>鳳凰高校サイエンスクラブ</p><a href="https://hooh-science-club.github.io/deep-sea-fish/">南さつまの深海魚をもっと知る <span aria-hidden="true">↗</span></a></div>
     <a href="#top" class="back" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
-  <div class="smallprint"><p>表紙は生成AIを用いたイメージです。映像とダイバー、各地点の画像は開発中のゲームから収録しました。</p><details><summary>制作・素材クレジット</summary><p>企画・制作　鳳凰高校サイエンスクラブ<br>サンゴ　<a href="https://3d.si.edu/object/3d/acropora-secale%3Acb2e1f4d-8eaa-454b-b61d-cc78b6b64b7b">Smithsonian Institution, NMNH / USNM 268</a>（Public Domain）<br>岩肌　<a href="https://polyhaven.com/a/rock_face_03">Poly Haven / Rock Face 03</a>（CC0）<br>ゲーム内書体　Source Han Sans JP（Adobe）<br>環境音　ゲームのオリジナル音源とSoundで制作した水音</p></details><p lang="en">© HOOH SCIENCE CLUB</p></div>
+  <div class="smallprint"><p>表紙は生成AIを用いたイメージです。映像とダイバー、各地点の画像は開発中のゲームから収録しました。</p><details><summary>制作・素材クレジット</summary><p>企画・制作　鳳凰高校サイエンスクラブ<br>サンゴ　<a href="https://3d.si.edu/object/3d/acropora-secale%3Acb2e1f4d-8eaa-454b-b61d-cc78b6b64b7b">Smithsonian Institution, NMNH / USNM 268</a>（Public Domain）<br>岩肌　<a href="https://polyhaven.com/a/rock_face_03">Poly Haven / Rock Face 03</a>（CC0）<br>ゲーム内書体　Source Han Sans JP（Adobe）<br>環境音　ゲームのオリジナル音源とSoundで制作した水音<br>クジラの登場曲「深き青の来訪者」　OpenAI Soundで制作し、ゲーム用に調整。クリック音は演出用の合成音です。</p></details><p lang="en">© HOOH SCIENCE CLUB</p></div>
 </footer>
 <dialog id="movie" aria-labelledby="movie-name">
   <div class="cinema">
-    <header><h2 id="movie-name">南さつま 海の調査隊 <small>体験映像</small></h2><button type="button" aria-label="映像を閉じる" data-close autofocus>閉じる<span aria-hidden="true">×</span></button></header>
-    <video id="film" playsinline controls preload="none" poster="./media/class.jpg" width="1280" height="720" aria-label="教室が海に変わる様子。28秒間のゲーム映像。" src="./media/dive.mp4?v=021"></video>
-    <p>開発中のゲーム画面です。教室はMac上で再現しています。音声は環境音と音楽です。</p>
-    <details><summary>映像の内容を読む</summary><p>黒板が見える教室。水音とともに、床に波紋が広がります。机の間をメジナが泳ぎ、水面が目の高さを越えます。泡が上がり、キビナゴの群れの向こうに海底が見えてきます。視界が晴れると、坊津の浅瀬でアオウミガメが目の前を泳ぎます。右に目を向けると、黄色いマスクの相棒が手を振ります。正面に向き直ると、右手には調査カメラ。最初の調査が始まります。</p></details>
+    <header><h2 id="movie-name"><span data-reel="dive">南さつま 海の調査隊 <small>体験映像</small></span><span data-reel="whale" hidden>深き青の来訪者 <small>クジラの登場</small></span></h2><button type="button" aria-label="映像を閉じる" data-close autofocus>閉じる<span aria-hidden="true">×</span></button></header>
+    <div class="reel" data-reel="dive">
+      <video id="film" data-captions="./media/dive.vtt?v=021" playsinline controls preload="none" poster="./media/class.jpg" width="1280" height="720" aria-label="教室が海に変わる様子。28秒間のゲーム映像。" src="./media/dive.mp4?v=021"></video>
+      <p>開発中のゲーム画面です。教室はMac上で再現しています。音声は環境音と音楽です。</p>
+      <details><summary>映像の内容を読む</summary><p>黒板が見える教室。水音とともに、床に波紋が広がります。机の間をメジナが泳ぎ、水面が目の高さを越えます。泡が上がり、キビナゴの群れの向こうに海底が見えてきます。視界が晴れると、坊津の浅瀬でアオウミガメが目の前を泳ぎます。右に目を向けると、黄色いマスクの相棒が手を振ります。正面に向き直ると、右手には調査カメラ。最初の調査が始まります。</p></details>
+    </div>
+    <div class="reel" data-reel="whale" hidden>
+      <video id="whale-film" playsinline controls preload="none" width="1280" height="720" aria-label="マッコウクジラと五つの海の音。26秒間のゲーム映像。" src="./media/blue-wake.mp4" data-captions="./media/blue-wake.vtt"></video>
+      <p>「朝凪」の海で五つの音を集めたときの合奏です。イヤホンで、左から右へ移る音を追ってみてください。</p>
+      <details class="echoes">
+        <summary>五つの音を聴き直す</summary>
+        <div class="notes" role="group" aria-label="その音が重なる場面から再生">
+          <button type="button" data-note-at="7.5"><span>5 m</span>銀の群れ</button>
+          <button type="button" data-note-at="10.5"><span>165 m</span>岩を抜ける潮</button>
+          <button type="button" data-note-at="13.5"><span>225 m</span>谷のしずく</button>
+          <button type="button" data-note-at="16.5"><span>280 m</span>砂のささやき</button>
+          <button type="button" data-note-at="19.5"><span>385 m</span>船の鐘</button>
+        </div>
+      </details>
+      <details><summary>映像の内容を読む</summary><p>沈船の上を大きな影が横切ります。左から近づく短い音が五度目に響いたとき、弦と金管の音色が広がり、青い光の中にマッコウクジラが姿を現します。浅瀬で見つけた「銀の群れ」から、深海の「船の鐘」まで、五つの音が順に重なります。クジラは尾びれを上下させながら右へ泳ぎ去り、音楽の余韻が水の音に溶けていきます。</p></details>
+    </div>
   </div>
 </dialog>
 </body>

@@ -320,7 +320,7 @@
   // Ordinary links continue to work without JS, even from a local folder.
   const call=one("#clicks");
   const listen=one(".listen");
-  const peaks=[5,4,4,3,3,3,24,12,11,8,7,7,5,5,5,4,4,3,3,23,13,10,9,8,7,5,5,4,4,4,4,3,30,13,13,10,9,7,6,6,6,6,6,6,29,18,13,11,11,9,8,7,8,8,7,8,29,31,15,14,11,11,10,10,9,9,11,30,17,15,13,14];
+  const peaks=[5,5,5,5,5,5,24,4,5,5,4,4,5,4,4,5,4,5,4,27,4,5,4,4,5,4,4,4,4,4,4,5,28,5,4,4,4,5,4,4,4,4,4,4,28,9,4,4,4,5,5,4,4,5,5,4,31,22,5,5,5,5,5,5,5,5,5,29,12,5,5,5];
   const bars = peaks.map(peak => {
     const bar=document.createElement("i");
     bar.style.height=peak+"px";
@@ -343,39 +343,67 @@
     call.play().catch(err=>{if(err.name!=="AbortError")listen.querySelector("b").textContent="もう一度再生";});
   });
   for(const event of ["play","pause","ended","timeupdate"]) call.addEventListener(event,callState);
+  // Separate video elements keep the two caption tracks and playheads independent.
   const movie=one("#movie");
-  const player=one("#film");
-  if(location.protocol!=="file:"){
-    const cc=document.createElement("track");
-    cc.kind="captions";cc.label="日本語";cc.srclang="ja";cc.src="./media/dive.vtt?v=021";
-    player.append(cc);
+  const films=many(".reel video");
+  const whale=one("#whale-film");
+  const notes=many("[data-note-at]");
+  const panels=many("[data-reel]");
+
+  function silence(){
+    stop();
+    call.pause();
+    for(const video of films) video.pause();
   }
-  if (typeof movie.showModal === "function") {
-    let opener=null;
-    for(const link of many("[data-play]")){
-      link.addEventListener("click",e=>{
-        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        stop();
-        call.pause();
-        opener=link;
-        movie.showModal();
-        movie.scrollTop=0;
-        player.currentTime=Number(link.dataset.start || 0);
-        player.play().catch(()=>{player.focus();});
-      });
-    }
-    movie.addEventListener("click",e=>{if(e.target===movie) movie.close();});
-    one("[data-close]").addEventListener("click",()=>movie.close());
-    movie.addEventListener("close",()=>{
-      // 'close' is queued. A visitor can open the other clip before it runs.
-      if (movie.open) return;
-      player.pause();
-      if(opener) opener.focus({preventScroll:true});
+  function playAt(video,seconds){
+    video.currentTime=seconds;
+    video.play().catch(err=>{
+      if(err.name!=="AbortError" && movie.open && !video.closest("[hidden]"))video.focus();
     });
   }
-  document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){stop();player.pause();call.pause();}
-  });
-  window.addEventListener("pagehide",()=>{stop();player.pause();call.pause();});
+  function markNote(){
+    for(const note of notes){
+      const delta=whale.currentTime-Number(note.dataset.noteAt);
+      if(delta>=0 && delta<3)note.setAttribute("aria-current","time");
+      else note.removeAttribute("aria-current");
+    }
+  }
+  for(const note of notes){
+    note.addEventListener("click",()=>playAt(whale,Number(note.dataset.noteAt)));
+  }
+  for(const event of ["seeked","timeupdate","ended"])whale.addEventListener(event,markNote);
+
+  if(typeof movie.showModal==="function"){
+    let opener=null;
+    for(const link of many("[data-play]")){
+      link.setAttribute("aria-haspopup","dialog");
+      link.addEventListener("click",e=>{
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
+        e.preventDefault();
+        silence();
+        opener=link;
+        const reel=link.dataset.play || "dive";
+        for(const panel of panels)panel.hidden=panel.dataset.reel!==reel;
+        for(const details of many("#movie details"))details.open=false;
+        const video=one(".reel:not([hidden]) video");
+        if(location.protocol!=="file:" && !video.querySelector("track")){
+          const cc=document.createElement("track");
+          cc.kind="captions";cc.label="日本語";cc.srclang="ja";cc.src=video.dataset.captions;
+          video.append(cc);
+        }
+        movie.showModal();
+        movie.scrollTop=0;
+        playAt(video,Number(link.dataset.start || 0));
+      });
+    }
+    movie.addEventListener("click",e=>{if(e.target===movie)movie.close();});
+    one("[data-close]").addEventListener("click",()=>movie.close());
+    movie.addEventListener("close",()=>{
+      if(movie.open)return; // A queued close may follow a new play request.
+      for(const video of films)video.pause();
+      if(opener)opener.focus({preventScroll:true});
+    });
+  }
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)silence();});
+  window.addEventListener("pagehide",silence);
 })();

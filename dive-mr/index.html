@@ -17,8 +17,8 @@
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="./media/tide.jpg" media="(min-width:611px), (orientation:landscape)" fetchpriority="high">
   <link rel="preload" as="image" href="./media/portrait.jpg" media="(max-width:610px) and (orientation:portrait)" fetchpriority="high">
-  <link rel="stylesheet" href="./ocean.css">
-  <script src="./expedition.js" defer></script>
+  <link rel="stylesheet" href="./ocean.css?v=021">
+  <script src="./expedition.js?v=021" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#about">本文へ移動</a>
@@ -35,7 +35,7 @@
     <span>メニュー</span><span class="hamb" aria-hidden="true"></span>
   </button>
   <nav id="navigation" aria-label="ページ内の案内">
-    <a href="#about">体験について</a><a href="#route">五つの海</a><a href="#whale">クジラの記憶</a><a href="#guide">体験ガイド</a>
+    <a href="#about">体験について</a><a href="#diver">ダイバー</a><a href="#route">五つの海</a><a href="#whale">クジラの記憶</a><a href="#guide">体験ガイド</a>
   </nav>
 </header>
 <main>
@@ -83,9 +83,49 @@
       <figcaption>開発中のゲーム画面。教室はMac上で再現しています。</figcaption>
     </figure>
   </section>
+  <section id="diver" class="crew chapter" aria-labelledby="crew-heading">
+    <div class="crew-intro reveal">
+      <p class="kicker" lang="en">02<span></span>DIVE BUDDY</p>
+      <h2 id="crew-heading">浅瀬で待つ、<br>きみの相棒。</h2>
+      <p>浅瀬に着いたら、右を向いてみよう。<br class="wide">一人練習では、黄色いマスクの相棒が手を振る。<br class="wide">友だちと一緒なら、今度はきみから合図を送ろう。</p>
+    </div>
+    <figure class="suit-view reveal">
+      <div class="suit-frame">
+        <img id="diver-photo" src="./media/diver/00.webp" width="896" height="672" loading="lazy" draggable="false" alt="浅瀬でカメラを手に、フィンを伸ばして泳ぐ黄色いマスクの隊員">
+        <span class="view-label" aria-hidden="true">全身</span>
+        <span class="angle" aria-hidden="true" hidden>0°</span>
+      </div>
+      <div class="suit-tools" hidden>
+        <div class="turn">
+          <button type="button" data-left aria-label="左に10度回す"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="bearing">
+            <label for="azimuth">左右にドラッグして回す</label>
+            <input type="range" min="0" max="35" value="0" id="azimuth" aria-label="ダイバーを回す角度" aria-valuetext="0度">
+          </div>
+          <button type="button" data-right aria-label="右に10度回す"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <button type="button" class="resume-turn" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>全身に戻る</button>
+      </div>
+      <figcaption>ゲーム内の画像です。装備を選んで拡大できます。</figcaption>
+    </figure>
+    <div class="gear reveal">
+      <div class="choices" role="group" aria-label="ダイバーの装備を選ぶ">
+        <a href="./media/diver/00.webp" data-label="全身" data-note="マスクと肩の色、胸の番号が仲間の目印。背中と足もとまで、ぐるっと一周見てみよう。"><img loading="lazy" src="./media/diver/00.webp" width="896" height="672" alt=""><span>全身</span></a>
+        <a href="./media/diver/mask.webp" data-label="マスク" data-note="マスクのレンズには、光が差し込む浅瀬が映る。口もとの呼吸器に、小さなクジラの尾びれが見えるかな？"><img loading="lazy" src="./media/diver/mask.webp" width="1216" height="912" alt="海を映す二眼のマスク。口もとの呼吸器に金色の尾びれ"><span>マスク</span></a>
+        <a href="./media/diver/tanks.webp" data-label="タンク" data-note="背中のタンクは二本。左に南さつまのクジラを描いた調査隊のマーク、右には隊員番号が入っている。"><img loading="lazy" src="./media/diver/tanks.webp" width="1216" height="912" alt="クジラの尾と南さつまの文字、隊員番号02を付けた二本のタンク"><span>タンク</span></a>
+        <a href="./media/diver/depth.webp" data-label="潜水計" data-note="自分の左手首をのぞくと、今いる海の深さがわかる。ここは最後の調査地点、野間池沖の水深385m。"><img loading="lazy" src="./media/diver/depth.webp" width="1216" height="912" alt="手袋をした左手首に、水深385メートルと表示された潜水計"><span>潜水計</span></a>
+        <a href="./media/diver/camera.webp" data-label="カメラ" data-note="右手に握るのは、ライトを備えた調査カメラ。撮影係になったら、仲間が照らす一匹を写真に残そう。"><img loading="lazy" src="./media/diver/camera.webp" width="1216" height="912" alt="青い光の点いた筒形の調査カメラを右手で握る様子"><span>カメラ</span></a>
+      </div>
+      <p id="gear-note" aria-live="polite" aria-atomic="true">マスクと肩の色、胸の番号が仲間の目印。背中と足もとまで、ぐるっと一周見てみよう。</p>
+      <a class="meet" href="./media/dive.mp4#t=21" data-play data-start="21">
+        <span><img src="./media/diver/wave.webp" width="432" height="324" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        <span>相棒が手を振る場面を見る<small>体験映像の21秒から再生</small></span>
+      </a>
+    </div>
+  </section>
   <section id="route" class="route" aria-labelledby="route-heading">
     <div class="route-top reveal"><div>
-      <p class="kicker" lang="en">02<span></span>DIVE LOG</p>
+      <p class="kicker" lang="en">03<span></span>DIVE LOG</p>
       <h2 id="route-heading">五つの海を、<br class="narrow">ひとつのチームで。</h2>
     </div>
     <p>「頭はまかせて。尾をお願い！」<br>泳ぎ寄る一匹に、仲間と光を当てよう。<br>金の枠が光ったら、シャッターチャンス。</p></div>
@@ -130,7 +170,7 @@
   <section id="whale" class="memory" aria-labelledby="last">
     <img loading="lazy" src="./media/whale.jpg" width="1280" height="720" alt="沈船の上をゆっくりとマッコウクジラが横切るゲーム画面">
     <div class="reveal">
-      <p class="kicker" lang="en">03<span></span>THE LAST CALL</p>
+      <p class="kicker" lang="en">04<span></span>THE LAST CALL</p>
       <h2 id="last">この海に、<br>クジラの記憶がある。</h2>
       <p>南さつま市大浦町の「くじらの眠る丘」には、<br class="wide">2002年に小湊干拓海岸に座礁した<br class="wide">マッコウクジラの骨格が残されています。</p>
       <p>五つの海を巡った先で、その大きな姿が現れる。<br class="wide">仲間と耳をすませて、声のゆくえを追おう。</p>
@@ -147,7 +187,7 @@
   </section>
   <section id="guide" class="guide chapter" aria-labelledby="visit">
     <div>
-      <p class="kicker" lang="en">04<span></span>FIELD GUIDE</p>
+      <p class="kicker" lang="en">05<span></span>FIELD GUIDE</p>
       <h2 id="visit">体験ガイド</h2>
       <p class="status">開発中</p>
       <p>鳳凰高校サイエンスクラブが制作中の<br class="wide">体験型ゲームです。<br>体験会の日程や会場は未掲載です。</p>
@@ -163,11 +203,12 @@
       <div class="faq">
         <h3>よくある質問</h3>
         <details><summary>MRとVRは、どう違いますか？</summary><p>初めはゴーグル越しに見える教室に、水面や魚が重なります。これがMR（複合現実）です。やがて教室が見えなくなり、視界いっぱいに広がる仮想の海を探検します。ここからがVR（仮想現実）です。</p></details>
+        <details><summary>仲間の動きは見えますか？</summary><p>顔を向けたり、手を振ったりすると、仲間からもダイバーの動きが見えます。頭と両手の位置はヘッドセットとコントローラーで読み取り、肘や指、フィンの動きはゲーム内で表現しています。足を動かす必要はありません。</p></details>
         <details><summary>仲間とどんなことをしますか？</summary><p>手がかりをもとに、一人ずつ二匹の生き物を探します。先に見つけた人は、仲間が探している一匹をライトで教えられます。全員が見つけたら、泳ぎ寄ってくる一匹の頭と尾を分担して照らしましょう。</p></details>
         <details><summary>金の写真を撮るコツは？</summary><p>撮影係は右トリガーを一度離します。仲間が生き物の中央を照らしたら、枠が金色になった瞬間に中央を狙って引き、そのまま少し待ちます。ふつうの写真でも先に進めます。撮り直しは、各地点でチームにつき一度だけ。写真を見ている間にXを押します。</p></details>
         <details><summary>海の音とクジラの追跡はどう違いますか？</summary><p>左トリガーを引いて波紋を探します。同じ音を二人が見つけると、時間がずれても図鑑に残ります。五つの音でクジラとの合奏を楽しめます。最後の追跡だけは、二人以上で同時に左トリガーを引き、クジラの頭に顔を向けて追ってください。</p></details>
         <details><summary>教室のスキャンは必要ですか？</summary><p>スキャンなしで始められます。Questに保存した部屋を任意で利用すると、認識された壁や机にも水の光が映ります。映像の教室はMac上で再現したもので、実機では周りの様子が見えます。</p></details>
-        <details><summary>スマートフォンでも遊べますか？</summary><p>このサイトでは水位の変化やゲーム映像をスマートフォンでも楽しめます。ゲームを実際に遊ぶには、専用アプリを入れたMeta Quest 3が必要です。</p></details>
+        <details><summary>スマートフォンでも遊べますか？</summary><p>このサイトでは水位の変化やダイバーの回転、ゲーム映像をスマートフォンでも楽しめます。ゲームを実際に遊ぶには、専用アプリを入れたMeta Quest 3が必要です。</p></details>
       </div>
     </div>
   </section>
@@ -177,14 +218,14 @@
     <div><p>鳳凰高校サイエンスクラブ</p><a href="https://hooh-science-club.github.io/deep-sea-fish/">南さつまの深海魚をもっと知る <span aria-hidden="true">↗</span></a></div>
     <a href="#top" class="back" aria-label="ページの先頭へ"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
-  <div class="smallprint"><p>表紙は生成AIを用いたイメージです。映像と各地点の画像は開発中のゲームから収録しました。</p><details><summary>制作・素材クレジット</summary><p>企画・制作　鳳凰高校サイエンスクラブ<br>サンゴ　<a href="https://3d.si.edu/object/3d/acropora-secale%3Acb2e1f4d-8eaa-454b-b61d-cc78b6b64b7b">Smithsonian Institution, NMNH / USNM 268</a>（Public Domain）<br>岩肌　<a href="https://polyhaven.com/a/rock_face_03">Poly Haven / Rock Face 03</a>（CC0）<br>ゲーム内書体　Source Han Sans JP（Adobe）<br>環境音　ゲームのオリジナル音源とSoundで制作した水音</p></details><p lang="en">© HOOH SCIENCE CLUB</p></div>
+  <div class="smallprint"><p>表紙は生成AIを用いたイメージです。映像とダイバー、各地点の画像は開発中のゲームから収録しました。</p><details><summary>制作・素材クレジット</summary><p>企画・制作　鳳凰高校サイエンスクラブ<br>サンゴ　<a href="https://3d.si.edu/object/3d/acropora-secale%3Acb2e1f4d-8eaa-454b-b61d-cc78b6b64b7b">Smithsonian Institution, NMNH / USNM 268</a>（Public Domain）<br>岩肌　<a href="https://polyhaven.com/a/rock_face_03">Poly Haven / Rock Face 03</a>（CC0）<br>ゲーム内書体　Source Han Sans JP（Adobe）<br>環境音　ゲームのオリジナル音源とSoundで制作した水音</p></details><p lang="en">© HOOH SCIENCE CLUB</p></div>
 </footer>
 <dialog id="movie" aria-labelledby="movie-name">
   <div class="cinema">
     <header><h2 id="movie-name">南さつま 海の調査隊 <small>体験映像</small></h2><button type="button" aria-label="映像を閉じる" data-close autofocus>閉じる<span aria-hidden="true">×</span></button></header>
-    <video id="film" playsinline controls preload="none" poster="./media/class.jpg" width="1280" height="720" aria-label="教室が海に変わる様子。28秒間のゲーム映像。" src="./media/dive.mp4"></video>
+    <video id="film" playsinline controls preload="none" poster="./media/class.jpg" width="1280" height="720" aria-label="教室が海に変わる様子。28秒間のゲーム映像。" src="./media/dive.mp4?v=021"></video>
     <p>開発中のゲーム画面です。教室はMac上で再現しています。音声は環境音と音楽です。</p>
-    <details><summary>映像の内容を読む</summary><p>黒板が見える教室。水音とともに、床に波紋が広がります。机の間をメジナが泳ぎ、水面が目の高さを越えます。泡が上がり、キビナゴの群れの向こうに海底が見えてきます。視界が晴れると、坊津の浅瀬でアオウミガメが目の前を泳ぎます。</p></details>
+    <details><summary>映像の内容を読む</summary><p>黒板が見える教室。水音とともに、床に波紋が広がります。机の間をメジナが泳ぎ、水面が目の高さを越えます。泡が上がり、キビナゴの群れの向こうに海底が見えてきます。視界が晴れると、坊津の浅瀬でアオウミガメが目の前を泳ぎます。右に目を向けると、黄色いマスクの相棒が手を振ります。正面に向き直ると、右手には調査カメラ。最初の調査が始まります。</p></details>
   </div>
 </dialog>
 </body>

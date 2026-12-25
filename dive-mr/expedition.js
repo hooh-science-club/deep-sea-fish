@@ -145,6 +145,122 @@
   cycle.hidden = false;
   show(Number(level.value),false);
 
+  // Shots from the same instant in the game, taken 10 degrees apart.
+  // Keep the current view until the next image is ready. A slow request
+  // cannot replace a more recent drag or a close-up selected in between.
+  function setupBuddy() {
+    const suit = one(".suit-frame");
+    if (!suit) return;
+    const picture = one("#diver-photo");
+    const orbitAlt = picture.alt;
+    const bearing = one("#azimuth");
+    const degree = one(".angle");
+    const kit = many(".choices a");
+    const gearNote = one("#gear-note");
+    const turnBar = one(".turn");
+    const reset = one(".resume-turn");
+    const shots = new Map();
+    const wrap = n => (n % 36 + 36) % 36;
+    let azimuth = 0, choice = 0, token = 0;
+    let drag = null;
+
+    function loadPhoto(src) {
+      if (!shots.has(src)) {
+        const frame = new Image();
+        frame.src = src;
+        // The browser already caches compressed responses. Keep only a few
+        // decoded frames alive on small phones, even after a complete turn.
+        if (shots.size >= 7) shots.delete(shots.keys().next().value);
+        shots.set(src,frame);
+      }
+      return shots.get(src);
+    }
+    const orbit = n => "./media/diver/" + number(wrap(n)) + ".webp";
+    function turnTo(n, warm = true) {
+      azimuth = wrap(n);
+      const current = ++token;
+      const src = choice ? kit[choice].getAttribute("href") : orbit(azimuth);
+      const name = kit[choice].dataset.label;
+      const alt = choice ? kit[choice].querySelector("img").alt : orbitAlt;
+      const angle = azimuth * 10;
+      bearing.value = String(azimuth);
+      bearing.style.setProperty("--position", (100*azimuth/35)+"%");
+      bearing.setAttribute("aria-valuetext",angle+"度");
+      suit.setAttribute("aria-busy","true");
+      const frame = loadPhoto(src);
+      frame.decode().then(() => {
+        if (current !== token) return;
+        picture.src = src;
+        picture.alt = choice ? alt : alt + "。回転角度" + angle + "度";
+        degree.textContent = angle+"°";
+        degree.hidden = choice !== 0;
+        one(".view-label").textContent = choice ? name : "全身　360°";
+        suit.setAttribute("aria-busy","false");
+        if (warm && !choice) {
+          loadPhoto(orbit(azimuth-1));
+          loadPhoto(orbit(azimuth+1));
+        }
+      }).catch(() => {
+        shots.delete(src);
+        if (current !== token) return;
+        suit.setAttribute("aria-busy","false");
+        degree.hidden = true;
+        one(".view-label").textContent = "もう一度選んでください";
+      });
+    }
+    function pick(i) {
+      choice = i;
+      kit.forEach((entry,j) => entry.setAttribute("aria-pressed", String(i===j)));
+      turnBar.hidden = i!==0;
+      reset.hidden = i===0;
+      suit.classList.toggle("rotatable",i===0);
+      gearNote.textContent = kit[i].dataset.note;
+      turnTo(azimuth,false);
+      // A short phone screen can hide the photo above the thumbnail strip.
+      if (suit.getBoundingClientRect().top < mast.getBoundingClientRect().bottom - 12)
+        suit.scrollIntoView({block:"start",behavior:motion.matches?"instant":"smooth"});
+    }
+    kit.forEach((entry,i) => {
+      entry.setAttribute("role","button");
+      entry.setAttribute("aria-controls","diver-photo gear-note");
+      entry.setAttribute("aria-pressed",String(i===0));
+      entry.addEventListener("click",e=>{
+        if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        e.preventDefault();
+        pick(i);
+      });
+      entry.addEventListener("keydown",e=>{
+        if(e.key===" "){e.preventDefault();entry.click();}
+      });
+    });
+    reset.addEventListener("click",()=>{
+      pick(0);
+      bearing.focus({preventScroll:true});
+    });
+    one("[data-left]").addEventListener("click",()=>turnTo(azimuth-1));
+    one("[data-right]").addEventListener("click",()=>turnTo(azimuth+1));
+    bearing.addEventListener("input",()=>turnTo(Number(bearing.value)));
+    suit.addEventListener("pointerdown",e=>{
+      if (choice || !e.isPrimary || e.button!==0) return;
+      drag = {id:e.pointerId,x:e.clientX,start:azimuth,width:suit.clientWidth};
+      suit.setPointerCapture(e.pointerId);
+    });
+    suit.addEventListener("pointermove",e=>{
+      if (choice || !drag || drag.id!==e.pointerId) return;
+      const next = wrap(drag.start + Math.round((e.clientX-drag.x)*36/drag.width));
+      if (next!==azimuth) turnTo(next);
+    });
+    for (const event of ["lostpointercapture","pointercancel","pointerup"]) {
+      suit.addEventListener(event,e=>{if(drag?.id===e.pointerId) drag=null;});
+    }
+    // The starting shot uses native lazy-loading. No orbit prefetch on load.
+    one(".suit-tools").hidden = false;
+    suit.classList.add("rotatable");
+    degree.hidden = false;
+    one(".view-label").textContent = "全身　360°";
+  }
+  setupBuddy();
+
   const route=one("#route");
   const markers=many(".sounder a");
   const cards=many(".stops article");
@@ -231,7 +347,7 @@
   const player=one("#film");
   if(location.protocol!=="file:"){
     const cc=document.createElement("track");
-    cc.kind="captions";cc.label="日本語";cc.srclang="ja";cc.src="./media/dive.vtt";
+    cc.kind="captions";cc.label="日本語";cc.srclang="ja";cc.src="./media/dive.vtt?v=021";
     player.append(cc);
   }
   if (typeof movie.showModal === "function") {
@@ -245,13 +361,15 @@
         opener=link;
         movie.showModal();
         movie.scrollTop=0;
-        if(player.ended) player.currentTime=0;
+        player.currentTime=Number(link.dataset.start || 0);
         player.play().catch(()=>{player.focus();});
       });
     }
     movie.addEventListener("click",e=>{if(e.target===movie) movie.close();});
     one("[data-close]").addEventListener("click",()=>movie.close());
     movie.addEventListener("close",()=>{
+      // 'close' is queued. A visitor can open the other clip before it runs.
+      if (movie.open) return;
       player.pause();
       if(opener) opener.focus({preventScroll:true});
     });

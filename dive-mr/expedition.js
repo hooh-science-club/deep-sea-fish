@@ -42,7 +42,7 @@
       return bounds.top <= cut && bounds.bottom > cut;
     });
     for (const link of links) {
-      if (active && link.hash === "#" + active.id) link.setAttribute("aria-current","location");
+      if (active && link.hash === "#" + (active.dataset.journey || active.id)) link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
     }
   }
@@ -316,6 +316,80 @@
   byHash();
   addEventListener("hashchange",byHash);
 
+  // The dim pane is applied by script. Without it, the still and description
+  // work on their own. No camera, microphone, tracking or network required.
+  const pane=one("#night-window");
+  const light=one("#light-position");
+  const clue=one("#light-clue");
+  const relight=one(".relight");
+  const dots=one(".plankton");
+  const blue=35;
+  let finger=null;
+  let matched=false;
+  let delayed=0;
+  if(!motion.matches){
+    for(let k=0;k<37;k++){
+      const bit=document.createElement("i");
+      const rad=.33+((k*29)%37)/52;
+      bit.style.setProperty("--x",Math.round(4300*rad*Math.cos(k*2.4)+740)+"%");
+      bit.style.setProperty("--y",Math.round(2160*rad*Math.sin(k*2.4))+"%");
+      bit.style.setProperty("--lag",((43*k)%78)/100+"s");
+      dots.appendChild(bit);
+    }
+  }
+  function guideBeam(){
+    const n=light.valueAsNumber;
+    pane.style.setProperty("--beam",n+"%");
+    light.setAttribute("aria-valuetext",n+"パーセント。相棒の光は35パーセント");
+    if(matched)return;
+    const close=Math.abs(n-blue)<=7;
+    const hint=close?"そのまま、ふたつの光を重ねよう。":
+      n>blue?"左に動かして、青い光に重ねよう。":"右に動かして、青い光に重ねよう。";
+    if(clue.textContent!==hint)clue.textContent=hint;
+    if(!close){
+      clearTimeout(delayed);
+      delayed=0;
+    }else if(!delayed){
+      delayed=window.setTimeout(()=>{
+        delayed=0;
+        matched=true;
+        pane.classList.add("matched");
+        relight.hidden=false;
+        clue.textContent="光が重なった！　大きな目のダイオウイカだ。";
+      },300);
+    }
+  }
+  function seekBeam(e){
+    const box=pane.getBoundingClientRect();
+    const percent=Math.round((e.clientX-box.left)/box.width*100);
+    light.value=String(Math.max(0,Math.min(100,percent)));
+    guideBeam();
+  }
+  pane.addEventListener("pointerdown",e=>{
+    if(matched || !e.isPrimary || e.button!==0)return;
+    finger=e.pointerId;
+    pane.setPointerCapture(finger);
+    seekBeam(e);
+  });
+  pane.addEventListener("pointermove",e=>{
+    if(finger===e.pointerId && !matched)seekBeam(e);
+  });
+  pane.addEventListener("lostpointercapture",e=>{
+    if(finger===e.pointerId)finger=null;
+  });
+  relight.addEventListener("click",()=>{
+    matched=false;
+    light.value="84";
+    pane.classList.remove("matched");
+    relight.hidden=true;
+    guideBeam();
+    light.focus({preventScroll:true});
+  });
+  light.addEventListener("input",guideBeam);
+  pane.classList.add("is-active");
+  one(".light-controls").hidden=false;
+  guideBeam();
+
   // The video is never requested by the still viewer and never autoplays.
   // Ordinary links continue to work without JS, even from a local folder.
   const call=one("#clicks");
@@ -343,7 +417,7 @@
     call.play().catch(err=>{if(err.name!=="AbortError")listen.querySelector("b").textContent="もう一度再生";});
   });
   for(const event of ["play","pause","ended","timeupdate"]) call.addEventListener(event,callState);
-  // Separate video elements keep the two caption tracks and playheads independent.
+  // Separate video elements keep each caption track and playhead independent.
   const movie=one("#movie");
   const films=many(".reel video");
   const whale=one("#whale-film");
